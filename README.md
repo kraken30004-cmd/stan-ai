@@ -1,26 +1,38 @@
-# Stan AI
+# Stan AI — context preview
 
-**Local-first AI assistant for developers on consumer hardware.**
+This is a portable **component extracted from the private Stan AI prototype**, not the complete Windows application. It prepares bounded coding context for a local model using earlier messages, known project markers, explicitly selected project files, and optional official documentation links.
 
-Stan is an actively developed project exploring how local language models, task-specific agents, and user-controlled workflows can work together without requiring every task to be sent to a cloud service.
+## What this preview includes
 
-## Current prototype
+- Bounded conversation context and current-task priority.
+- Read-only project recognition and local text retrieval.
+- Fixed official documentation catalog: Python, MDN, Godot, Unity, Roblox Studio, Unreal.
+- Offline-by-default CLI and small unit tests.
 
-- Windows desktop interface with task-specific model routing
-- Local coding assistant with bounded conversation context and selected-project document search
-- Official technical documentation lookup with sources
-- On-demand model loading and resource monitoring
-- Remote control interfaces for macOS and mobile devices
+It does not load AI model weights, execute generated code, control games or the desktop, or include the private Stan application configuration. The CLI produces a text prompt locally; using an AI model is separate.
 
-## Development priorities
+## Requirements
 
-- Improve coding context and project understanding
-- Add reproducible tests and clearer diagnostics
-- Document installation, configuration, and model requirements
-- Prepare a clean, portable source release without private configuration, credentials, or model weights
+Python 3.10+; Python standard library only. Windows, macOS, or Linux. Windows was used for initial testing; other platforms have not yet been verified.
+
+## Run
+
+    python -B preview.py "Create a pause button" --previous "My own 2D game uses Godot 4"
+
+To inspect a particular project, pass its directory explicitly:
+
+    python -B preview.py "pause menu" --project path/to/your/project --previous "Godot 4"
+
+Optional official documentation retrieval uses fixed public URLs and sends no local files or full prompts:
+
+    python -B preview.py "pause" --previous "Godot" --network
+
+## Tests
+
+    python -B -m unittest discover -s tests -v
 
 ## Status
 
-This repository has just been created to document the project. The working prototype is being developed and tested locally; a public source release, license, and installation guide are not yet available here. No public usage or download statistics have been established.
+Initial public preview of a portable Stan component. The complete Stan application remains under active development and is not included in this repository. No public usage statistics are claimed. The code and documentation included here are available under the MIT license; see LICENSE. Third-party AI runtimes and models are not distributed or licensed by this repository.
 
-Feedback and constructive suggestions are welcome through GitHub Issues.
+Please do not commit personal configurations, logs, model files, private documents, or credentials.
